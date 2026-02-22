@@ -23,7 +23,7 @@ app.get('/', (req, res) =>{
   app.post("/contact", (req, res) => {
   
     const { fullname, email, phone, subject, message } = req.body;
-    console.log(req.body); // ← jereo eto
+    console.log(req.body); 
 
   
     // Validation champs vide
@@ -31,7 +31,7 @@ app.get('/', (req, res) =>{
       return res.send("All fields are required.");
     }
   
-    // Validation email regex
+    // Validation email 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   
     if (!emailRegex.test(email)) {
@@ -52,7 +52,7 @@ app.get('/', (req, res) =>{
   
     const filePath = path.join(__dirname, "data", "contacts.json");
   
-    // Read existing data
+    //lire data existe
     fs.readFile(filePath, "utf8", (err, data) => {
   
       let messages = [];
@@ -65,7 +65,7 @@ app.get('/', (req, res) =>{
 
       
   
-      // Write updated JSON
+      // Ecrire JSON
       fs.writeFile(filePath,
         JSON.stringify(messages, null, 2),
         (err) => {
